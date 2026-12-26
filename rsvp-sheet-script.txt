@@ -1,0 +1,43 @@
+// Google Sheet > Extensions > Apps Script: delete what is there, paste all of this, then
+// Deploy > New deployment > Web app. Execute as: Me. Who has access: Anyone.
+// Copy the web app URL into sheetUrl in content.js.
+const SHEET_ID = ''; // leave empty when the script is opened from the Sheet itself
+
+function doPost(e) {
+  const lock = LockService.getScriptLock();
+  try {
+    lock.waitLock(20000);
+    const r = JSON.parse(e.postData.contents);
+    const clean = (v, n) => {
+      const s = String(v == null ? '' : v).slice(0, n).trim();
+      return /^[=+\-@]/.test(s) ? "'" + s : s; // stops a reply from running as a formula
+    };
+    const name = clean(r.name, 80);
+    if (!name) throw new Error('no name');
+    const ss = SHEET_ID ? SpreadsheetApp.openById(SHEET_ID) : SpreadsheetApp.getActiveSpreadsheet();
+    let sh = ss.getSheetByName('RSVP');
+    if (!sh) {
+      sh = ss.insertSheet('RSVP');
+      sh.appendRow(['Time', 'Name', 'Coming', 'Reception', 'Muhurtham', 'People', 'Wish']);
+      sh.setFrozenRows(1);
+      sh.getRange('I1:J3').setValues([
+        ['Reception headcount', '=SUMIFS(F:F,D:D,"Yes")'],
+        ['Muhurtham headcount', '=SUMIFS(F:F,E:E,"Yes")'],
+        ['Not coming', '=COUNTIF(C:C,"No")']]);
+    }
+    const yn = v => v === 'Yes' ? 'Yes' : 'No';
+    const people = Math.min(30, Math.max(0, parseInt(r.guests, 10) || 0));
+    // write at the first empty name row
+    const row = sh.getRange('B:B').getValues().findIndex(x => x[0] === '') + 1 || sh.getMaxRows() + 1;
+    if (row > sh.getMaxRows()) sh.insertRowAfter(sh.getMaxRows());
+    sh.getRange(row, 1, 1, 7).setValues([[new Date(), name, yn(r.attending), yn(r.reception), yn(r.muhurtham), people, clean(r.message, 500)]]);
+    return out({ ok: true });
+  } catch (err) {
+    return out({ ok: false });
+  } finally {
+    lock.releaseLock();
+  }
+}
+function out(o) {
+  return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
+}
