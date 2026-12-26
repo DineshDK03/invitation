@@ -9,7 +9,8 @@ const SITE = {
   sheetUrl: '',               // optional: Google Apps Script link (see rsvp-sheet-script.txt)
 
   // ---------- Couple ----------
-  seal:  ['தி', 'ச'],
+  monogram: 'monogram.webp',  // brush lettering in the moon
+  monogramText: 'தி ச',
   groom: ['Dineshkumar', 'தினேஷ்குமார்'],
   bride: ['Saranya', 'சரண்யா'],
   groomFull: ['Dineshkumar K', 'கு.தினேஷ்குமார்'],
@@ -24,35 +25,20 @@ const SITE = {
   coverLine:  ['With love, from our family to yours', 'உங்கள் வருகைக்காக அன்புடன் காத்திருக்கிறோம்'],
   tap:        ['Tap to open', 'திறக்க தொடவும்'],
   dear:       ['Dear', 'அன்புள்ள'],
-  heroLine:   ['We are getting married', 'எங்கள் திருமண விழா'],
   scroll:     ['Scroll', 'கீழே செல்லவும்'],
 
   // ---------- Invitation message ----------
   messageTitle: ['Together with our families', 'அன்புடன் அழைக்கிறோம்'],
   message: ['Two families, one celebration, and a day we have been waiting for. It will feel complete only with you there. Please come with your family and bless us as we begin our life together.',
             'எங்கள் திருமண விழாவிற்கு தாங்கள் குடும்பத்துடன் வந்திருந்து, மணமக்களை வாழ்த்த வேண்டுமாய் அன்புடன் அழைக்கிறோம்.'],
-  kural: ['அன்பும் அறனும் உடைத்தாயின் இல்வாழ்க்கை', 'பண்பும் பயனும் அது.'],   // the two lines of the kural
-  kuralNote: ['Where a home holds love and virtue, it has both its grace and its purpose. Thirukkural 45', 'திருக்குறள் 45'],
-
-  // ---------- Date ----------
-  scratchTitle: ['When is the big day?', 'அந்த இனிய நாள் எது?'],
-  scratchHint:  ['Scratch the three moons', 'மூன்று நிலவுகளையும் சுரண்டவும்'],
-  scratchSkip:  ['Show me the date', 'தேதியைக் காட்டவும்'],
-  coins: [['24', '24'], ['Jan', 'ஜன'], ['2027', '2027']],
-  revealed: ['Sunday, 24 January 2027', '24 ஜனவரி 2027, ஞாயிற்றுக்கிழமை'],
-  countdownTo: '2027-01-24T07:00:00+05:30',      // year-month-dayThour:minute, India time
-  countTitle: ['Counting down to the muhurtham', 'முகூர்த்தத்திற்கு இன்னும்'],
-  countDone:  ['Our wedding day is here', 'எங்கள் திருமண நாள்'],
-  units: [['days', 'நாட்கள்'], ['hours', 'மணி'], ['minutes', 'நிமிடம்'], ['seconds', 'விநாடி']],
 
   // ---------- Photos (file names in this folder; add or remove lines freely) ----------
-  heroPhoto:  'hero.jpg',
   bandPhoto:  'hands.jpg',
   couplePhotos: ['photo1.jpg', 'photo2.jpg'],
   coupleTitle: ['It began with a promise', 'ஒரு வாக்குறுதியில் தொடங்கியது'],
   coupleLine:  ['We exchanged rings on 13 December 2026.', '13 டிசம்பர் 2026 அன்று எங்கள் நிச்சயதார்த்தம் நடைபெற்றது.'],
-  galleryTitle: ['Our moments', 'எங்கள் நினைவுகள்'],
-  gallery: ['photo3.jpg', 'hero.jpg', 'photo5.jpg', 'hands.jpg', 'photo4.jpg', 'photo2.jpg', 'photo1.jpg'],
+  galleryTitle: ['Glimpses from our engagement', 'நிச்சயதார்த்த நினைவுகள்'],
+  gallery: ['hero.jpg', 'photo3.jpg', 'photo5.jpg'],
 
   // ---------- Events ----------
   eventsTitle: ['The celebrations', 'விழா நிகழ்வுகள்'],
