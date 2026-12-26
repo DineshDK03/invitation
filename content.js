@@ -36,7 +36,7 @@ const SITE = {
 
   // ---------- Date ----------
   scratchTitle: ['When is the big day?', 'அந்த இனிய நாள் எது?'],
-  scratchHint:  ['Scratch the three gold coins', 'மூன்று தங்க நாணயங்களையும் சுரண்டவும்'],
+  scratchHint:  ['Scratch the three moons', 'மூன்று நிலவுகளையும் சுரண்டவும்'],
   scratchSkip:  ['Show me the date', 'தேதியைக் காட்டவும்'],
   coins: [['24', '24'], ['Jan', 'ஜன'], ['2027', '2027']],
   revealed: ['Sunday, 24 January 2027', '24 ஜனவரி 2027, ஞாயிற்றுக்கிழமை'],
